@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.14 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1660 SUPER
+
+OFFICE_PROP model=desk version=2
+OFFICE_PROP model=monitor version=2
+OFFICE_PROP model=keyboard version=2
+OFFICE_PROP model=mug version=2
+OFFICE_PROP model=paper version=2
+OFFICE_PROP model=binder version=2
+OFFICE_PROP model=partition version=2
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Walk
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle_Talking
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle_Talking
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle_Talking
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Hit_Chest
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Walk
+KIM_OFFICE_CAPTURE {"bones":50,"clip_first_frame":{"Hit_Chest":564,"Idle":0,"Idle_Talking":268,"Walk":157},"dialogue":["왜 그래?","뭐야 무슨 소리야?","이게 무슨 짓이지?","지금 뭐 하는 거야? 여기가 집이야?","기분 나쁘다고 책상을 치면, 일이 해결돼?","내가 말하고 있잖아. 대답 안 해?"],"gesture_first_frame":{"admonish":365,"insist":476,"question":268},"kick_frame":620,"kim_hit_by":["punch","kick"],"model":"res://assets/rig_slice/boss_kim_game.glb","phase_first_frame":{"approach":156,"cancelled":564,"listen":41,"peek":82,"work":0},"post_hit_states":["concern","down"],"punch_frame":560,"ragdoll_frames":180,"valid":true}
+INTEGRATION_KIM_LANDING {"first_frame":624,"floor_top_m":-0.02,"last_floor_penetration_m":0.0,"lowest_frame":635,"lowest_m":-0.0204630084335804,"peak_floor_penetration_m":0.000463008433580398,"samples":179,"shoe_vertices":3438}

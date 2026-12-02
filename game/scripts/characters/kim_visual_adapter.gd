@@ -22,9 +22,13 @@ const V2_CENTER_SHIFT := {
 	"Head": Vector3(0, -.004, .042), "Foot": Vector3(.016, -.004, -.0315),
 }
 # Radius of the capsules on the 50-bone foot box edges (see _add_foot_edges).
-const FOOT_EDGE_RADIUS := 0.015
+# The 15 mm edge solved reversed normals but left the rendered sole entering
+# Jolt's 20 mm contact slop on tilted impacts. A 27 mm rounded contact skin
+# keeps the actual shoe outside the floor; no root/mesh height offset is used.
+const FOOT_EDGE_RADIUS := 0.027
 var visual_v2: bool = false
 const PHYSICAL_BONE = preload("res://scripts/characters/kim_physical_bone.gd")
+const SHOE_PALETTE = preload("res://rig_slice/kim_shoe_palette.gdshader")
 const MEDIUM_IMPULSE: float = 8.5
 const HEAVY_IMPULSE: float = 11.5
 var actor: CharacterBody3D
@@ -67,13 +71,13 @@ var _flight_bases: Array[Basis] = []
 # 50-bone flight pose: degrees at full fold, reached by u = FLIGHT_FOLD_RAMP_U.
 # Torso, head and limbs lag towards the hit; knees and elbows bend on their hinge.
 const FLIGHT_FOLD_DEG := {
-	"Chest": 20.0, "Head": 14.0, "UpperLeg": 35.0, "UpperLegOut": 8.0, "LowerLeg": 24.0,
-	"UpperArm": 35.0, "UpperArmOut": 55.0, "Forearm": 30.0,
+	"Chest": 14.0, "Head": 9.0, "UpperLeg": 22.0, "UpperLegOut": 12.0, "LowerLeg": 20.0,
+	"UpperArm": 35.0, "UpperArmOut": 48.0, "Forearm": 30.0,
 }
 const FLIGHT_FOLD_RAMP_U := 0.25
 # On the way down the torso, head and legs open back out towards a sprawl.
 # Share of the fold released by u = 1. Arms and elbows stay flung.
-const FLIGHT_UNFOLD := {"Chest": 0.6, "Head": 0.6, "UpperLeg": 0.75, "LowerLeg": 0.75}
+const FLIGHT_UNFOLD := {"Chest": 0.9, "Head": 0.9, "UpperLeg": 0.95, "LowerLeg": 0.9}
 const FLIGHT_UNFOLD_FROM_U := 0.35
 var _flight_unfold: Array[float] = []
 var _flight_start_xf: Array[Transform3D] = []
@@ -84,6 +88,12 @@ var _sole_points: Dictionary = {}
 var _clamp_flight_to_room: bool = false
 var _joints_relaxed: bool = false
 var _joint_rest: Dictionary = {}
+var _face_mesh: MeshInstance3D
+var _face_hit: float = 0.0
+var _face_speech: float = 0.0
+var _face_surprise: float = 0.0
+var _head_follow := Quaternion.IDENTITY
+var _face_material: ShaderMaterial
 
 func _ready() -> void:
 	var path := V2_MODEL_PATH if visual_v2 else RIG_MODEL_PATH
@@ -125,6 +135,19 @@ func _ready() -> void:
 	simulator.name = "KimRagdoll"
 	skeleton.add_child(simulator)
 	_build_physics()
+	if visual_v2:
+		_face_mesh = model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		for surface in _face_mesh.mesh.get_surface_count():
+			var material := _face_mesh.mesh.surface_get_material(surface)
+			if material is ShaderMaterial and material.resource_name == "Skin and hair":
+				_face_material = material.duplicate() as ShaderMaterial
+				_face_mesh.set_surface_override_material(surface, _face_material)
+			elif material is ShaderMaterial and material.resource_name == "Leather and eyes":
+				# The source shoe underside has inward-facing polygons. A fall
+				# exposes them; culling made the visible sole look like wire rings.
+				var leather := material.duplicate() as ShaderMaterial
+				leather.shader = SHOE_PALETTE
+				_face_mesh.set_surface_override_material(surface, leather)
 	for name: String in ["Idle", "Walk", "Idle_Talking"]:
 		animation.get_animation(name).loop_mode = Animation.LOOP_LINEAR
 	print("KIM_VISUAL model=%s bones=%d physical=%d clips=%s" % [
@@ -142,6 +165,8 @@ func _play_motion(motion: String, blend: float = -1.0) -> void:
 
 func _physics_process(delta: float) -> void:
 	_contact_cooldown = maxf(_contact_cooldown - delta, 0.0)
+	if ragdoll_active:
+		_update_face(delta)
 	if not ragdoll_active:
 		return
 	if _boost_armed:
@@ -155,7 +180,16 @@ func _physics_process(delta: float) -> void:
 	elif _joints_relaxed and not bodies.is_empty() and bodies[0].linear_velocity.length() < 0.8:
 		_set_joints_relaxed(false)
 	var limit: float = HitFeelScript.load_settings().max_body_speed
+	var fastest := 0.0
 	for body: PhysicalBone3D in bodies:
+		fastest = maxf(fastest, body.linear_velocity.length())
+	for body: PhysicalBone3D in bodies:
+		if visual_v2:
+			# Dissipate the last low-energy rocking without snapping or freezing
+			# a body. A new hit immediately returns to the normal moving drag.
+			var settling := fastest < 2.0 and not _boost_armed
+			body.linear_damp = 3.0 if settling else .25
+			body.angular_damp = 8.0 if settling else 1.8
 		var velocity: Vector3 = body.linear_velocity
 		if velocity.length() > limit:
 			body.linear_velocity = velocity.limit_length(limit)
@@ -218,6 +252,10 @@ func _body(bone_name: String, length: float, radius: float, mass_value: float, s
 	body.bounce = 0.03
 	body.linear_damp = 0.25
 	body.angular_damp = 1.8
+	if visual_v2 and bone_name.begins_with("Hand."):
+		# The wide palm pads otherwise rock on a single point for many seconds.
+		body.linear_damp = .6
+		body.angular_damp = 4.0
 	body.collision_layer = 0
 	body.collision_mask = 0
 	body.body_offset = Transform3D(orientation, center)
@@ -254,7 +292,7 @@ func _body(bone_name: String, length: float, radius: float, mass_value: float, s
 ## their sum is below the 2 cm penetration slop, so a resting foot box sits in
 ## deep (EPA) contact and some steps report the floor normal reversed, pushing
 ## the foot through the floor (measured on Foot.L/R only). The capsules carry
-## the floor contacts on their own 1.5 cm radius; the box keeps wrapping the shoe.
+## the floor contacts on their rounded radius; the box keeps wrapping the shoe.
 func _add_foot_edges(body: PhysicalBone3D, box: CollisionShape3D) -> void:
 	var half: Vector3 = (box.shape as BoxShape3D).size * 0.5
 	for axis in 3:
@@ -288,13 +326,13 @@ func _add_hand_pad(body: PhysicalBone3D, local_center: Vector3, radius: float) -
 
 func _build_physics() -> void:
 	_body("Pelvis", .16, .20, 14, 0, 0, Vector3(.54,.24,.39))
-	_body("Chest", .22, .2, 22, 22, 18, Vector3(.68,.38,.39))
-	_body("Head", .28, .235, 7, 32, 35)
+	_body("Chest", .22, .2, 22, 14 if visual_v2 else 22, 18, Vector3(.68,.38,.39))
+	_body("Head", .28, .235, 7, 22 if visual_v2 else 32, 25 if visual_v2 else 35)
 	for side: String in ["L", "R"]:
 		_body("UpperArm."+side, .34, .10, 3.8, 65, 45)
 		_body("Forearm."+side, .27, .08, 2.5, 55, 12)
 		_body("Hand."+side, .13, .068, 1.0, 25, 20)
-		_body("UpperLeg."+side, .37, .125, 7.0, 45, 25)
+		_body("UpperLeg."+side, .37, .125, 7.0, 32 if visual_v2 else 45, 25)
 		_body("LowerLeg."+side, .32, .095, 4.0, 35, 8)
 		_body("Foot."+side, .20, .08, 1.5, 20, 10)
 
@@ -312,6 +350,7 @@ func should_knock_down(impulse: Vector3) -> bool:
 	return enabled and severity(impulse) == "Heavy"
 
 func react_to_hit(impulse: Vector3, point: Vector3) -> void:
+	_face_hit = 1.0
 	reaction = severity(impulse)
 	# In the health-only comparison a surviving heavy impact uses the existing
 	# recoverable stagger. At zero health the caller still hands off to physics.
@@ -352,6 +391,7 @@ func update_pose(delta: float) -> void:
 		_play_motion(clip, .15)
 	animation.advance(delta)
 	animation_time += delta
+	_update_face(delta)
 	# Reuse the accepted control rig's actual post-collision gait, peek height,
 	# head tracking and three lecture gestures. UAL supplies idle/talking motion.
 	var authored: bool = actor.opening_role == "boss" and not actor.opening_cancelled
@@ -367,7 +407,11 @@ func update_pose(delta: float) -> void:
 			torso = torso * Basis(Vector3.RIGHT, .54 * seated)
 		_apply_world_rotation("Spine", torso, skeleton.get_bone_global_rest(skeleton.find_bone("Spine")).basis)
 		_apply_world_rotation("Chest", torso, skeleton.get_bone_global_rest(skeleton.find_bone("Chest")).basis)
-		_apply_world_rotation("Head", torso * Basis(Vector3.RIGHT, .16 * seated) * actor._head.basis, skeleton.get_bone_global_rest(skeleton.find_bone("Head")).basis)
+		var head_target: Basis = torso * Basis(Vector3.RIGHT, .16 * seated) * actor._head.basis
+		if visual_v2:
+			_head_follow = _head_follow.slerp(head_target.get_rotation_quaternion(), 1.0 - exp(-14.0 * delta))
+			head_target = Basis(_head_follow)
+		_apply_world_rotation("Head", head_target, skeleton.get_bone_global_rest(skeleton.find_bone("Head")).basis)
 		# Bone translation is local to the parent, unlike control-node coordinates.
 		var head_index: int = skeleton.find_bone("Head")
 		skeleton.set_bone_pose_position(head_index, skeleton.get_bone_rest(head_index).origin + Vector3(0, actor._head_drop * (.48 if visual_v2 else 1.0), 0))
@@ -430,6 +474,25 @@ func update_pose(delta: float) -> void:
 		if reaction == "Medium":
 			position += reaction_direction * sin((1.0-reaction_time/reaction_duration)*PI) * .06
 
+func _update_face(delta: float) -> void:
+	if not is_instance_valid(_face_mesh) or _face_mesh.mesh.get_blend_shape_count() < 4:
+		return
+	_face_hit = maxf(0.0, _face_hit - delta * 1.5)
+	var notice: float = 1.0 if actor.opening_phase == "peek" else (.25 if actor.opening_phase == "approach" else 0.0)
+	var target_surprise := maxf(notice, _face_hit)
+	_face_surprise = move_toward(_face_surprise, target_surprise, delta * (12.0 if target_surprise > _face_surprise else 3.0))
+	var speech: float = clampf((actor._mouth_open - .12) * 1.8, 0.0, 1.0) if actor._talk_time > 0.0 and not ragdoll_active else 0.0
+	_face_speech = lerpf(_face_speech, maxf(speech, _face_hit * .8), 1.0 - exp(-24.0 * delta))
+	# A brief blink between phrases; never conceal the initial impact/startle.
+	var blink_phase := fmod(animation_time, 3.7)
+	var blink: float = maxf(0.0, 1.0 - absf(blink_phase - 3.45) / .09) * (1.0 - _face_surprise)
+	_face_mesh.set_blend_shape_value(0, _face_speech)
+	_face_mesh.set_blend_shape_value(1, _face_surprise)
+	_face_mesh.set_blend_shape_value(2, blink if not ragdoll_active else .65)
+	_face_mesh.set_blend_shape_value(3, clampf(actor._head.rotation.y * 2.0, -1.0, 1.0))
+	if is_instance_valid(_face_material):
+		_face_material.set_shader_parameter("mouth_open", maxf(_face_speech, _face_surprise * .65))
+
 func _pose_fingers(side: String, hand_index: int) -> void:
 	for finger in range(4):
 		var curl: float = actor._lecture_fingers[hand_index * 4 + finger].rotation.x if actor._lecture_blend > .01 else .30
@@ -447,6 +510,7 @@ func _pose_fingers(side: String, hand_index: int) -> void:
 			skeleton.set_bone_pose_rotation(index, rest * Quaternion(Vector3.RIGHT, curl))
 
 func start_ragdoll(impulse: Vector3, point: Vector3) -> void:
+	_face_hit = 1.0
 	if ragdoll_active:
 		apply_hit(impulse, point)
 		return
@@ -608,7 +672,12 @@ func _flight_pitch(u: float) -> Basis:
 	var axis: Vector3 = Vector3.UP.cross(_flight_dir)
 	if axis.length_squared() < 0.0001:
 		axis = Vector3.RIGHT
-	return Basis(axis.normalized(), lerpf(0.0, -1.05, smoothstep(0.1, 0.55, u)))
+	# Recoil away from the incoming hit; the old forward dive put the head
+	# under the pelvis and favoured a stable kneeling bundle on landing.
+	var angle := lerpf(0.0, .70 if visual_v2 else -1.05, smoothstep(0.1, 0.55, u))
+	if visual_v2:
+		angle += .95 * smoothstep(.55, 1.0, u)
+	return Basis(axis.normalized(), angle)
 
 ## The one flight pose used for display and for every look-ahead check.
 ## Legacy rig: the rigid pitched pose. 50-bone: forward kinematics down the
@@ -778,6 +847,7 @@ func _crash_flight(normal: Vector3, furniture: bool) -> void:
 		body.collision_layer = 4
 		body.collision_mask = 11
 		body.linear_velocity = slide
+	_continue_flight_rotation()
 	_rebase_joints_to_flight_pose()
 	_set_joints_relaxed(true)
 	_impact_feedback(furniture)
@@ -793,8 +863,27 @@ func _release_scripted_flight(crashed: bool) -> void:
 		body.collision_layer = 4
 		body.collision_mask = 11
 		body.linear_velocity = smack
+	_continue_flight_rotation()
 	_rebase_joints_to_flight_pose()
 	_set_joints_relaxed(true)
+
+func _continue_flight_rotation() -> void:
+	if not visual_v2: return
+	# Scripted bodies have zero angular velocity. Passing only a shared linear
+	# velocity arrests the recoil at a chair-like pose. Carry its angular motion
+	# and the corresponding velocity at each body's centre into real physics.
+	var u := clampf(_flight_elapsed / _flight_duration, 0.0, 1.0)
+	# An early cabinet impact has already stopped the arc. Carrying the full
+	# spin into that confined gap wedges the larger sole against the cabinet.
+	if u < .45: return
+	var earlier := maxf(0.0, u - .02)
+	var relative := _flight_pitch(u) * _flight_pitch(earlier).inverse()
+	var turn := relative.get_rotation_quaternion().normalized()
+	var omega := turn.get_axis() * minf(turn.get_angle() / maxf((u-earlier)*_flight_duration,.001), 2.4)
+	var centre: Vector3 = bodies[0].global_position
+	for body: PhysicalBone3D in bodies:
+		body.angular_velocity = omega
+		body.linear_velocity += omega.cross(body.global_position-centre)
 
 ## 50-bone hand-off. The cone limits were built around the standing pose at the
 ## kick, so a folded hip or knee would be yanked straight on the first steps.
@@ -1006,6 +1095,10 @@ func _clear_flight(origin: Vector3, direction: Vector3, wanted: float) -> float:
 
 func _set_joints_relaxed(relaxed: bool) -> void:
 	var scale: float = HitFeelScript.load_settings().fly_joint_scale if relaxed else 1.0
+	if visual_v2:
+		# Rebased joints already retain the displayed flight pose. Extra slack
+		# at the floor lets the neck, spine and hips fold into one small bundle.
+		scale = 1.0
 	for body: PhysicalBone3D in bodies:
 		if body.bone_name == "Pelvis":
 			continue

@@ -21,7 +21,7 @@ foreach($mode in @('default','health-only','legacy')) {
         $summary+=@{mode=$mode;test=$test;result='PASS'}
     }
 }
-foreach($test in @('kim_rig_regression','kim_restart_regression','hit_flight_obstacle_regression')) {
+foreach($test in @('kim_rig_regression','kim_restart_regression','hit_flight_obstacle_regression','kim_expression_regression','kim_shoe_floor_regression','kim_landing_pose_regression')) {
     $mode='default'
     $flags=@()
     if($test -eq 'kim_rig_regression') {
@@ -29,7 +29,8 @@ foreach($test in @('kim_rig_regression','kim_restart_regression','hit_flight_obs
         $flags=@('--kim-rig')
     }
     Write-Host ("RUN {0} {1}" -f $mode, $test)
-    $result=Invoke-DeskBreakerGodot -Executable $executable -Arguments (@('--headless','--fixed-fps','60','--path',$projectPath,'--script',(Join-Path $PSScriptRoot "tests/$test.gd"),'--','--report',(Join-Path $EvidencePath 'physics.json'))+$flags)
+    $testFps=if($test -eq 'kim_landing_pose_regression') {'30'} else {'60'}
+    $result=Invoke-DeskBreakerGodot -Executable $executable -Arguments (@('--headless','--fixed-fps',$testFps,'--path',$projectPath,'--script',(Join-Path $PSScriptRoot "tests/$test.gd"),'--','--report',(Join-Path $EvidencePath 'physics.json'))+$flags)
     $result | Set-Content -LiteralPath (Join-Path $EvidencePath "$test.txt") -Encoding utf8
     if($result -notmatch ($test.ToUpper()+'_OK')) {throw "Missing marker $test"}
     $summary+=@{mode=$mode;test=$test;result='PASS'}

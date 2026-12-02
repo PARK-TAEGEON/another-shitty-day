@@ -1,0 +1,194 @@
+{
+  "targets": [
+    "Speak",
+    "Startle",
+    "Blink",
+    "Gaze"
+  ],
+  "islands": [
+    {
+      "material": "Skin and hair",
+      "vertices": 121,
+      "lip": true,
+      "brow": false,
+      "eye": false,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 83,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 121,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 79,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 121,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 75,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 92,
+      "lip": false,
+      "brow": true,
+      "eye": false,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 82,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 121,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 79,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 121,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 77,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Skin and hair",
+      "vertices": 92,
+      "lip": false,
+      "brow": true,
+      "eye": false,
+      "pupil": false
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 91,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 62,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 63,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 64,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 66,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 92,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": false
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 62,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 63,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 65,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    },
+    {
+      "material": "Leather and eyes",
+      "vertices": 66,
+      "lip": false,
+      "brow": false,
+      "eye": true,
+      "pupil": true
+    }
+  ]
+}
