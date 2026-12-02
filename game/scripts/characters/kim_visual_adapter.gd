@@ -22,9 +22,13 @@ const V2_CENTER_SHIFT := {
 	"Head": Vector3(0, -.004, .042), "Foot": Vector3(.016, -.004, -.0315),
 }
 # Radius of the capsules on the 50-bone foot box edges (see _add_foot_edges).
-const FOOT_EDGE_RADIUS := 0.015
+# The 15 mm edge solved reversed normals but left the rendered sole entering
+# Jolt's 20 mm contact slop on tilted impacts. A 27 mm rounded contact skin
+# keeps the actual shoe outside the floor; no root/mesh height offset is used.
+const FOOT_EDGE_RADIUS := 0.027
 var visual_v2: bool = false
 const PHYSICAL_BONE = preload("res://scripts/characters/kim_physical_bone.gd")
+const SHOE_PALETTE = preload("res://rig_slice/kim_shoe_palette.gdshader")
 const MEDIUM_IMPULSE: float = 8.5
 const HEAVY_IMPULSE: float = 11.5
 var actor: CharacterBody3D
@@ -138,6 +142,12 @@ func _ready() -> void:
 			if material is ShaderMaterial and material.resource_name == "Skin and hair":
 				_face_material = material.duplicate() as ShaderMaterial
 				_face_mesh.set_surface_override_material(surface, _face_material)
+			elif material is ShaderMaterial and material.resource_name == "Leather and eyes":
+				# The source shoe underside has inward-facing polygons. A fall
+				# exposes them; culling made the visible sole look like wire rings.
+				var leather := material.duplicate() as ShaderMaterial
+				leather.shader = SHOE_PALETTE
+				_face_mesh.set_surface_override_material(surface, leather)
 	for name: String in ["Idle", "Walk", "Idle_Talking"]:
 		animation.get_animation(name).loop_mode = Animation.LOOP_LINEAR
 	print("KIM_VISUAL model=%s bones=%d physical=%d clips=%s" % [
@@ -178,8 +188,8 @@ func _physics_process(delta: float) -> void:
 			# Dissipate the last low-energy rocking without snapping or freezing
 			# a body. A new hit immediately returns to the normal moving drag.
 			var settling := fastest < 2.0 and not _boost_armed
-			body.linear_damp = 2.0 if settling else .25
-			body.angular_damp = 6.0 if settling else 1.8
+			body.linear_damp = 3.0 if settling else .25
+			body.angular_damp = 8.0 if settling else 1.8
 		var velocity: Vector3 = body.linear_velocity
 		if velocity.length() > limit:
 			body.linear_velocity = velocity.limit_length(limit)
@@ -282,7 +292,7 @@ func _body(bone_name: String, length: float, radius: float, mass_value: float, s
 ## their sum is below the 2 cm penetration slop, so a resting foot box sits in
 ## deep (EPA) contact and some steps report the floor normal reversed, pushing
 ## the foot through the floor (measured on Foot.L/R only). The capsules carry
-## the floor contacts on their own 1.5 cm radius; the box keeps wrapping the shoe.
+## the floor contacts on their rounded radius; the box keeps wrapping the shoe.
 func _add_foot_edges(body: PhysicalBone3D, box: CollisionShape3D) -> void:
 	var half: Vector3 = (box.shape as BoxShape3D).size * 0.5
 	for axis in 3:
@@ -664,7 +674,10 @@ func _flight_pitch(u: float) -> Basis:
 		axis = Vector3.RIGHT
 	# Recoil away from the incoming hit; the old forward dive put the head
 	# under the pelvis and favoured a stable kneeling bundle on landing.
-	return Basis(axis.normalized(), lerpf(0.0, .70 if visual_v2 else -1.05, smoothstep(0.1, 0.55, u)))
+	var angle := lerpf(0.0, .70 if visual_v2 else -1.05, smoothstep(0.1, 0.55, u))
+	if visual_v2:
+		angle += .65 * smoothstep(.55, 1.0, u)
+	return Basis(axis.normalized(), angle)
 
 ## The one flight pose used for display and for every look-ahead check.
 ## Legacy rig: the rigid pitched pose. 50-bone: forward kinematics down the
@@ -834,6 +847,7 @@ func _crash_flight(normal: Vector3, furniture: bool) -> void:
 		body.collision_layer = 4
 		body.collision_mask = 11
 		body.linear_velocity = slide
+	_continue_flight_rotation()
 	_rebase_joints_to_flight_pose()
 	_set_joints_relaxed(true)
 	_impact_feedback(furniture)
@@ -849,8 +863,27 @@ func _release_scripted_flight(crashed: bool) -> void:
 		body.collision_layer = 4
 		body.collision_mask = 11
 		body.linear_velocity = smack
+	_continue_flight_rotation()
 	_rebase_joints_to_flight_pose()
 	_set_joints_relaxed(true)
+
+func _continue_flight_rotation() -> void:
+	if not visual_v2: return
+	# Scripted bodies have zero angular velocity. Passing only a shared linear
+	# velocity arrests the recoil at a chair-like pose. Carry its angular motion
+	# and the corresponding velocity at each body's centre into real physics.
+	var u := clampf(_flight_elapsed / _flight_duration, 0.0, 1.0)
+	# An early cabinet impact has already stopped the arc. Carrying the full
+	# spin into that confined gap wedges the larger sole against the cabinet.
+	if u < .45: return
+	var earlier := maxf(0.0, u - .02)
+	var relative := _flight_pitch(u) * _flight_pitch(earlier).inverse()
+	var turn := relative.get_rotation_quaternion().normalized()
+	var omega := turn.get_axis() * minf(turn.get_angle() / maxf((u-earlier)*_flight_duration,.001), 2.4)
+	var centre: Vector3 = bodies[0].global_position
+	for body: PhysicalBone3D in bodies:
+		body.angular_velocity = omega
+		body.linear_velocity += omega.cross(body.global_position-centre)
 
 ## 50-bone hand-off. The cone limits were built around the standing pose at the
 ## kick, so a folded hip or knee would be yanked straight on the first steps.
@@ -1081,3 +1114,4 @@ func _set_joints_relaxed(relaxed: bool) -> void:
 
 func pelvis_position() -> Vector3:
 	return bodies[0].global_position
+

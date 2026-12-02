@@ -91,6 +91,10 @@ func run() -> void:
 				check(maxf(pre, post) <= float(limits[key]), "%s: %s %.2f cm below the floor at step %d (limit %.2f cm)" % [
 					label, key, maxf(pre, post), at, float(limits[key])])
 			check(bool(result.rest.reached), "%s: Kim did not come to rest within %.0f s of the hand-off" % [label, MAX_AFTER_STEPS / 60.0])
+			# The new sole contact skin must protect real shoe hull vertices from
+			# the hand-off through first impact and rest. Retain the historical
+			# pre-flight limits above; never relax them to hide landing penetration.
+			check(float(result.post.shoe_cm) <= .01, "%s: landed shoe below floor by %.3f cm (0.01 cm numerical tolerance)" % [label,float(result.post.shoe_cm)])
 		summary[fixture] = worst
 	print("KIM_LANDING_FLOOR_SUMMARY ", JSON.stringify({"mode": "50-bone" if v2 else "31-bone", "worst_cm": summary,
 		"limits_cm": LIMIT_CM if v2 else "not gated"}))
@@ -356,6 +360,10 @@ func _step() -> void:
 			"collider_cm": collider_cm, "shoe_cm": shoe_cm if v2 else null}
 		_measuring = false
 	elif step - int(_run.handoff_step) >= MAX_AFTER_STEPS:
+		var moving_bodies: Array = []
+		for body: PhysicalBone3D in rig.bodies:
+			if body.linear_velocity.length() >= REST_SPEED:
+				moving_bodies.append({"bone":body.bone_name,"linear_m_s":body.linear_velocity.length(),"angular_rad_s":body.angular_velocity.length()})
 		_run.rest = {"reached": false, "step": step, "fastest_m_s": snappedf(fastest, 0.001),
-			"last_collider_cm": collider_cm, "last_shoe_cm": shoe_cm if v2 else null}
+			"last_collider_cm": collider_cm, "last_shoe_cm": shoe_cm if v2 else null,"moving_bodies":moving_bodies}
 		_measuring = false
