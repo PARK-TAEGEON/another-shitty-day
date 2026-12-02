@@ -21,7 +21,7 @@ foreach($mode in @('default','health-only','legacy')) {
         $summary+=@{mode=$mode;test=$test;result='PASS'}
     }
 }
-foreach($test in @('kim_rig_regression','kim_restart_regression','hit_flight_obstacle_regression')) {
+foreach($test in @('kim_rig_regression','kim_restart_regression','hit_flight_obstacle_regression','kim_expression_regression')) {
     $mode='default'
     $flags=@()
     if($test -eq 'kim_rig_regression') {
