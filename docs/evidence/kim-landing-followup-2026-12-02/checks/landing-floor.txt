@@ -1,0 +1,121 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OFFICE_PROP model=desk version=2
+OFFICE_PROP model=monitor version=2
+OFFICE_PROP model=keyboard version=2
+OFFICE_PROP model=mug version=2
+OFFICE_PROP model=paper version=2
+OFFICE_PROP model=binder version=2
+OFFICE_PROP model=partition version=2
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@2/OfficeSet/@MeshInstance3D@5/@StaticBody3D@7","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":-0.1,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.89,"reached":true,"s_after_handoff":2.7,"shoe_cm":-103.14,"step":185},"steps":185}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@1704/OfficeSet/@MeshInstance3D@1707/@StaticBody3D@1709","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":-0.08,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.91,"reached":true,"s_after_handoff":3.13,"shoe_cm":-103.15,"step":211},"steps":211}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@3406/OfficeSet/@MeshInstance3D@3409/@StaticBody3D@3411","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":-0.06,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.87,"reached":true,"s_after_handoff":2.42,"shoe_cm":-103.12,"step":168},"steps":168}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@5108/OfficeSet/@MeshInstance3D@5111/@StaticBody3D@5113","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":-0.04,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.84,"reached":true,"s_after_handoff":2.0,"shoe_cm":-103.1,"step":143},"steps":143}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@6810/OfficeSet/@MeshInstance3D@6813/@StaticBody3D@6815","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":-0.02,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.88,"reached":true,"s_after_handoff":2.53,"shoe_cm":-103.14,"step":175},"steps":175}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@8512/OfficeSet/@MeshInstance3D@8515/@StaticBody3D@8517","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":0.0,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.92,"reached":true,"s_after_handoff":2.67,"shoe_cm":-103.15,"step":183},"steps":183}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@10214/OfficeSet/@MeshInstance3D@10217/@StaticBody3D@10219","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":0.02,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.93,"reached":true,"s_after_handoff":4.85,"shoe_cm":-103.18,"step":314},"steps":314}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@11916/OfficeSet/@MeshInstance3D@11919/@StaticBody3D@11921","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":0.04,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.89,"reached":true,"s_after_handoff":2.97,"shoe_cm":-103.15,"step":201},"steps":201}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@13618/OfficeSet/@MeshInstance3D@13621/@StaticBody3D@13623","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":0.06,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.89,"reached":true,"s_after_handoff":3.43,"shoe_cm":-103.13,"step":229},"steps":229}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@15320/OfficeSet/@MeshInstance3D@15323/@StaticBody3D@15325","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":0.08,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.92,"reached":true,"s_after_handoff":4.03,"shoe_cm":-103.16,"step":265},"steps":265}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":-1,"fixture":"ledge","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@17022/OfficeSet/@MeshInstance3D@17025/@StaticBody3D@17027","top_m":-0.02},"handoff_step":23,"kick":true,"offset_m":0.1,"ok":true,"post":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":0.0,"collider_step":-1,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-99.91,"reached":true,"s_after_handoff":2.92,"shoe_cm":-103.16,"step":198},"steps":198}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":78,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@18724/OfficeSet/@MeshInstance3D@18727/@StaticBody3D@18729","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":-0.1,"ok":true,"post":{"collider_cm":0.17,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.02,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.07,"shoe_cm":-7.85,"step":231},"steps":231}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@20424/OfficeSet/@MeshInstance3D@20427/@StaticBody3D@20429","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":-0.08,"ok":true,"post":{"collider_cm":0.34,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.03,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.45,"shoe_cm":-7.47,"step":254},"steps":254}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@22124/OfficeSet/@MeshInstance3D@22127/@StaticBody3D@22129","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":-0.06,"ok":true,"post":{"collider_cm":0.45,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.03,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.12,"shoe_cm":-8.46,"step":234},"steps":234}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@23824/OfficeSet/@MeshInstance3D@23827/@StaticBody3D@23829","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":-0.04,"ok":true,"post":{"collider_cm":0.55,"collider_step":96,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":2.94,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.13,"shoe_cm":-7.25,"step":235},"steps":235}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@25524/OfficeSet/@MeshInstance3D@25527/@StaticBody3D@25529","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":-0.02,"ok":true,"post":{"collider_cm":1.19,"collider_step":79,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.0,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.43,"shoe_cm":-5.13,"step":253},"steps":253}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@27224/OfficeSet/@MeshInstance3D@27227/@StaticBody3D@27229","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":0.0,"ok":true,"post":{"collider_cm":0.18,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.01,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":0.0,"reached":true,"s_after_handoff":4.5,"shoe_cm":-8.62,"step":317},"steps":317}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":78,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@28924/OfficeSet/@MeshInstance3D@28927/@StaticBody3D@28929","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":0.02,"ok":true,"post":{"collider_cm":1.14,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":2.97,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.93,"shoe_cm":-7.12,"step":283},"steps":283}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@30624/OfficeSet/@MeshInstance3D@30627/@StaticBody3D@30629","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":0.04,"ok":true,"post":{"collider_cm":0.66,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.05,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":0.0,"reached":true,"s_after_handoff":4.38,"shoe_cm":-7.18,"step":310},"steps":310}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":79,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@32324/OfficeSet/@MeshInstance3D@32327/@StaticBody3D@32329","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":0.06,"ok":true,"post":{"collider_cm":0.39,"collider_step":96,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.03,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":3.32,"shoe_cm":-5.78,"step":246},"steps":246}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":78,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@34024/OfficeSet/@MeshInstance3D@34027/@StaticBody3D@34029","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":0.08,"ok":true,"post":{"collider_cm":1.44,"collider_step":80,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.03,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":-0.01,"reached":true,"s_after_handoff":2.88,"shoe_cm":-8.75,"step":220},"steps":220}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+PARK_VISUAL model=res://assets/rig_slice/park_office.glb motion=office_npc controls=12
+ASD player arms loaded: rigged_v2
+KIM_LANDING_FLOOR {"down_contact_steps":0,"end":"crash","first_floor_step":78,"fixture":"open","flight_start_step":8,"floor":{"path":"/root/DeskBreaker/@Node3D@35724/OfficeSet/@MeshInstance3D@35727/@StaticBody3D@35729","top_m":-0.02},"handoff_step":47,"kick":true,"offset_m":0.1,"ok":true,"post":{"collider_cm":1.94,"collider_step":81,"shoe_cm":0.0,"shoe_step":-1},"pre":{"collider_cm":3.04,"collider_step":7,"shoe_cm":0.0,"shoe_step":-1},"rest":{"collider_cm":0.0,"reached":true,"s_after_handoff":3.42,"shoe_cm":-8.5,"step":252},"steps":252}
+KIM_LANDING_FLOOR_SUMMARY {"limits_cm":{"ledge":{"collider":5.17,"shoe":3.78},"open":{"collider":5.9,"shoe":4.71}},"mode":"50-bone","worst_cm":{"ledge":{"collider":0.0,"shoe":0.0},"open":{"collider":3.05,"shoe":0.0}}}
+KIM_LANDING_FLOOR_REGRESSION_OK

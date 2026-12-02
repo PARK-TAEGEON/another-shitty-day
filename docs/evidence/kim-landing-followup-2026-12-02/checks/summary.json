@@ -1,0 +1,102 @@
+[
+  {
+    "file": "docs/evidence/kim-landing-followup-2026-12-02/checks/before-main.json",
+    "floor_top_m": -0.0199999958276749,
+    "vertices": {
+      "L": 1719,
+      "R": 1719
+    },
+    "handoff_step": 1273,
+    "landing_step": 1277,
+    "rest_step": 1723,
+    "settle_s": 7.5,
+    "feet": {},
+    "frames": {},
+    "physics_samples": 720,
+    "render_samples": 359,
+    "physics": {
+      "L": {
+        "peak_m": 0.000101014971733093,
+        "peak_step": 1560,
+        "peak_frame": 780,
+        "rest_m": 0,
+        "rest_frame": 861
+      },
+      "R": {
+        "peak_m": 0,
+        "peak_step": 1723,
+        "peak_frame": 861,
+        "rest_m": 0,
+        "rest_frame": 861
+      },
+      "rest_torso_vertical": 0.446252763271332
+    },
+    "render": {
+      "L": {
+        "peak_m": 0.0000956505537033081,
+        "peak_step": 1559,
+        "peak_frame": 779,
+        "rest_m": 0,
+        "rest_frame": 861
+      },
+      "R": {
+        "peak_m": 0,
+        "peak_step": 1723,
+        "peak_frame": 861,
+        "rest_m": 0,
+        "rest_frame": 861
+      },
+      "rest_torso_vertical": 0.446252763271332
+    }
+  },
+  {
+    "file": "docs/evidence/kim-landing-followup-2026-12-02/checks/after-main.json",
+    "floor_top_m": -0.0199999958276749,
+    "vertices": {
+      "L": 1719,
+      "R": 1719
+    },
+    "handoff_step": 1272,
+    "landing_step": 1282,
+    "rest_step": 1676,
+    "settle_s": 6.733333333333333,
+    "feet": {},
+    "frames": {},
+    "physics_samples": 720,
+    "render_samples": 359,
+    "physics": {
+      "L": {
+        "peak_m": 0,
+        "peak_step": 1676,
+        "peak_frame": 838,
+        "rest_m": 0,
+        "rest_frame": 838
+      },
+      "R": {
+        "peak_m": 0,
+        "peak_step": 1676,
+        "peak_frame": 838,
+        "rest_m": 0,
+        "rest_frame": 838
+      },
+      "rest_torso_vertical": 0.0241641141474247
+    },
+    "render": {
+      "L": {
+        "peak_m": 0,
+        "peak_step": 1675,
+        "peak_frame": 837,
+        "rest_m": 0,
+        "rest_frame": 837
+      },
+      "R": {
+        "peak_m": 0,
+        "peak_step": 1675,
+        "peak_frame": 837,
+        "rest_m": 0,
+        "rest_frame": 837
+      },
+      "rest_torso_vertical": 0.0241833589971066
+    }
+  }
+]

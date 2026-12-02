@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+KIM_FLIGHT_POSE_SHOE {"L":{"outside_m":0.0,"vertices":1719},"R":{"outside_m":0.0,"vertices":1719}}
+KIM_FLIGHT_POSE {"at_rest":true,"case":"ledge","early_two_groups":true,"end":"normal","flight_s":0.683,"handoff_step_deg":0.0,"max_joint_opening_m":0.0,"settle_s":2.77,"sole_below_box_max_m":0.0,"sole_floor_penetration_peak_m":0.0,"sole_floor_penetration_rest_m":0.0,"v2":true}
+KIM_SHOE_FLOOR {"case":"ledge","peak_m":{"L":0.0,"R":0.0},"tolerance_m":0.0001}
+KIM_VISUAL model=res://assets/rig_slice/boss_kim_game.glb bones=50 physical=15 clips=["Hit_Chest", "Hit_Head", "Idle", "Idle_Talking", "Joint_review", "Walk"]
+KIM_MOTION model=res://assets/rig_slice/boss_kim_game.glb playing=Idle
+KIM_FLIGHT_POSE {"at_rest":true,"case":"wall","early_two_groups":true,"end":"crash","flight_s":0.367,"handoff_step_deg":0.0,"max_joint_opening_m":0.0,"settle_s":5.27,"sole_below_box_max_m":0.0,"sole_floor_penetration_peak_m":0.0026,"sole_floor_penetration_rest_m":0.0026,"v2":true}
+KIM_SHOE_FLOOR {"case":"wall","peak_m":{"L":0.0211222097277641,"R":0.00304248183965683},"tolerance_m":0.0001}
+Godot_v4.7.2-stable_win64_console.exe : ERROR: KIM_FLIGHT_POSE_CHECK: wall L shoe below physical floor by 0.021122 m
+위치 줄:2 문자:1
++ & 'C:/Users/Admin/Desktop/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: KIM_FLIG...r by 0.021122 m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (C:/Users/Admin/orca/workspaces/another-shitty-day-windows-qa/kim-reactions/tools/tests/kim_flight_pos
+e_regression.gd:23)
+       [1] run (C:/Users/Admin/orca/workspaces/another-shitty-day-windows-qa/kim-reactions/tools/tests/kim_shoe_floor_r
+egression.gd:21)
+       [2] _case (C:/Users/Admin/orca/workspaces/another-shitty-day-windows-qa/kim-reactions/tools/tests/kim_flight_pos
+e_regression.gd:198)
+ERROR: KIM_FLIGHT_POSE_CHECK: wall R shoe below physical floor by 0.003042 m
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (C:/Users/Admin/orca/workspaces/another-shitty-day-windows-qa/kim-reactions/tools/tests/kim_flight_pos
+e_regression.gd:23)
+       [1] run (C:/Users/Admin/orca/workspaces/another-shitty-day-windows-qa/kim-reactions/tools/tests/kim_shoe_floor_r
+egression.gd:21)
+       [2] _case (C:/Users/Admin/orca/workspaces/another-shitty-day-windows-qa/kim-reactions/tools/tests/kim_flight_pos
+e_regression.gd:198)
+KIM_SHOE_FLOOR_REGRESSION_FAILED
