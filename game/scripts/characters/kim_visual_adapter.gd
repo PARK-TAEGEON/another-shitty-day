@@ -676,7 +676,7 @@ func _flight_pitch(u: float) -> Basis:
 	# under the pelvis and favoured a stable kneeling bundle on landing.
 	var angle := lerpf(0.0, .70 if visual_v2 else -1.05, smoothstep(0.1, 0.55, u))
 	if visual_v2:
-		angle += .65 * smoothstep(.55, 1.0, u)
+		angle += .95 * smoothstep(.55, 1.0, u)
 	return Basis(axis.normalized(), angle)
 
 ## The one flight pose used for display and for every look-ahead check.
@@ -1114,4 +1114,3 @@ func _set_joints_relaxed(relaxed: bool) -> void:
 
 func pelvis_position() -> Vector3:
 	return bodies[0].global_position
-
