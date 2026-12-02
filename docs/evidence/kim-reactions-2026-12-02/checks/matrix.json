@@ -1,0 +1,596 @@
+[
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "wall_throw_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "opening_reaction_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "boss_approach_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "boss_lecture_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "hand_motion_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "npc_office_behavior_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "property_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "social_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "office_layout_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "floor_transition_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "minimal_hud_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "ui_stars_result_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "star_pill_alignment_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "ceo_hold_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "police_hold_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "police_arrival_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "police_arrival_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "kim_demo_integration",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "hit_feel_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "wall_throw_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "opening_reaction_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "boss_approach_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "boss_lecture_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "hand_motion_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "npc_office_behavior_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "property_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "social_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "office_layout_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "floor_transition_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "minimal_hud_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "ui_stars_result_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "star_pill_alignment_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "ceo_hold_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "police_hold_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "police_arrival_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "police_arrival_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "kim_demo_integration",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "health-only",
+    "flags": [
+      "--kim-health-only"
+    ],
+    "test": "hit_feel_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "wall_throw_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "opening_reaction_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "boss_approach_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "boss_lecture_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "hand_motion_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "npc_office_behavior_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "property_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "social_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "office_layout_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "floor_transition_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "minimal_hud_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "ui_stars_result_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "star_pill_alignment_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "ceo_hold_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "police_hold_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "police_arrival_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "police_arrival_damage_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "kim_demo_integration",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "legacy",
+    "flags": [
+      "--kim-legacy"
+    ],
+    "test": "hit_feel_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "rig-31",
+    "flags": [
+      "--kim-rig"
+    ],
+    "test": "kim_rig_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "kim_restart_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "hit_flight_obstacle_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "kim_flight_pose_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "rig-31",
+    "flags": [
+      "--kim-rig"
+    ],
+    "test": "kim_flight_pose_regression",
+    "fps": 60,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "default",
+    "flags": [],
+    "test": "kim_landing_floor_regression",
+    "fps": 30,
+    "status": 0,
+    "ok": true
+  },
+  {
+    "mode": "rig-31",
+    "flags": [
+      "--kim-rig"
+    ],
+    "test": "kim_landing_floor_regression",
+    "fps": 30,
+    "status": 0,
+    "ok": true
+  }
+]
